@@ -36,6 +36,8 @@ def save_df(df):
 # =========================
 # HOME PAGE
 # =========================
+
+
 @app.route("/")
 def index():
     return render_template("index.html")
@@ -43,6 +45,8 @@ def index():
 # =========================
 # UPLOAD FILE
 # =========================
+
+
 @app.route("/upload", methods=["POST"])
 def upload():
     file = request.files["file"]
@@ -70,6 +74,8 @@ def upload():
 # =========================
 # DASHBOARD
 # =========================
+
+
 @app.route("/dashboard")
 def dashboard():
     df = get_df()
@@ -90,6 +96,8 @@ def dashboard():
 # =========================
 # REMOVE DUPLICATES
 # =========================
+
+
 @app.route("/remove_duplicates", methods=["POST"])
 def remove_duplicates():
     df = get_df()
@@ -100,6 +108,8 @@ def remove_duplicates():
 # =========================
 # DROP NULLS
 # =========================
+
+
 @app.route("/drop_nulls", methods=["POST"])
 def drop_nulls():
     df = get_df()
@@ -110,6 +120,8 @@ def drop_nulls():
 # =========================
 # FILL NULLS
 # =========================
+
+
 @app.route("/fill_nulls", methods=["POST"])
 def fill_nulls():
     df = get_df()
@@ -121,6 +133,8 @@ def fill_nulls():
 # =========================
 # DELETE ROWS
 # =========================
+
+
 @app.route("/delete_rows", methods=["POST"])
 def delete_rows():
     df = get_df()
@@ -133,6 +147,8 @@ def delete_rows():
 # =========================
 # DELETE COLUMNS
 # =========================
+
+
 @app.route("/delete_columns", methods=["POST"])
 def delete_columns():
     df = get_df()
@@ -145,6 +161,8 @@ def delete_columns():
 # =========================
 # REPLACE VALUES
 # =========================
+
+
 @app.route("/replace", methods=["POST"])
 def replace():
     df = get_df()
@@ -159,6 +177,8 @@ def replace():
 # =========================
 # SORT
 # =========================
+
+
 @app.route("/sort", methods=["POST"])
 def sort():
     df = get_df()
@@ -173,6 +193,8 @@ def sort():
 # =========================
 # FILTER
 # =========================
+
+
 @app.route("/filter", methods=["POST"])
 def filter_data():
     df = get_df()
@@ -197,6 +219,8 @@ def filter_data():
 # =========================
 # TEXT FORMATTING
 # =========================
+
+
 @app.route("/format", methods=["POST"])
 def format_text():
     df = get_df()
@@ -217,6 +241,8 @@ def format_text():
 # =========================
 # TYPE CONVERSION
 # =========================
+
+
 @app.route("/convert", methods=["POST"])
 def convert():
     df = get_df()
@@ -240,6 +266,8 @@ def convert():
 # =========================
 # LOAD TO MYSQL
 # =========================
+
+
 @app.route("/load", methods=["POST"])
 def load():
     df = get_df()
@@ -251,10 +279,13 @@ def load():
 # =========================
 # API (optional for JS table updates)
 # =========================
+
+
 @app.route("/api/data")
 def api_data():
     df = get_df()
     return jsonify(df.to_dict(orient="records"))
+
 
 # =========================
 if __name__ == "__main__":

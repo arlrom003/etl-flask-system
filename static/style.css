@@ -28,3 +28,18 @@ table td {
 .navbar {
     margin-bottom: 20px;
 }
+
+.card-actions{
+    display: flex;
+    justify-content: space-evenly;
+    gap: 3rem;
+    margin: 0 auto;
+    padding: 1rem;
+    background-color: #eaf0f5;
+    border-radius: 5px;
+    margin-top: 2rem;
+}
+
+.card-missing{
+    overflow: auto;
+}
