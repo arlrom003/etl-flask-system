@@ -1,0 +1,30 @@
+body {
+    background-color: #f5f6fa;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    border-radius: 10px;
+}
+
+.table-responsive {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+table th {
+    font-size: 14px;
+}
+
+table td {
+    font-size: 13px;
+}
+
+.btn {
+    border-radius: 6px;
+}
+
+.navbar {
+    margin-bottom: 20px;
+}

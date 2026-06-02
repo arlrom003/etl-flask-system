@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Upload Dataset (ETL Extract)</h5>
+            </div>
+
+            <div class="card-body">
+
+                <form action="/upload" method="POST" enctype="multipart/form-data">
+
+                    <label class="form-label">Select File</label>
+                    <input type="file" name="file" class="form-control" required>
+
+                    <small class="text-muted">
+                        Supported: CSV, Excel, JSON
+                    </small>
+
+                    <br><br>
+
+                    <button type="submit" class="btn btn-success w-100">
+                        Upload & Analyze
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+        <br>
+
+        <div class="alert alert-info">
+            After upload, you will be redirected to the ETL Dashboard (Transform + Load).
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

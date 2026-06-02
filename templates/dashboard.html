@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3 class="mb-3">ETL Dashboard</h3>
+
+<!-- ===================== -->
+<!-- DATASET SUMMARY PANEL -->
+<!-- ===================== -->
+<div class="row mb-3">
+
+    <div class="col-md-3">
+        <div class="card p-2 bg-light">
+            <b>Rows:</b> {{ shape[0] }}
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-2 bg-light">
+            <b>Columns:</b> {{ shape[1] }}
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-2 bg-light">
+            <b>Duplicates:</b> {{ duplicates }}
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-2 bg-light">
+            <b>Missing Values:</b> {{ missing }}
+        </div>
+    </div>
+
+</div>
+
+<!-- ===================== -->
+<!-- ETL ACTION BUTTONS -->
+<!-- ===================== -->
+<div class="card p-3 mb-3">
+
+    <form method="POST" action="/remove_duplicates" style="display:inline;">
+        <button class="btn btn-warning btn-sm">Remove Duplicates</button>
+    </form>
+
+    <form method="POST" action="/drop_nulls" style="display:inline;">
+        <button class="btn btn-danger btn-sm">Drop Nulls</button>
+    </form>
+
+    <form method="POST" action="/fill_nulls" style="display:inline;">
+        <button class="btn btn-info btn-sm">Fill Nulls</button>
+    </form>
+
+    <form method="POST" action="/load" style="display:inline;">
+        <button class="btn btn-success btn-sm">Load to MySQL</button>
+    </form>
+
+</div>
+
+<!-- ===================== -->
+<!-- REPLACE VALUES -->
+<!-- ===================== -->
+<div class="card p-3 mb-3">
+
+    <form method="POST" action="/replace" class="row g-2">
+
+        <div class="col-md-4">
+            <input type="text" name="old" class="form-control" placeholder="Old Value">
+        </div>
+
+        <div class="col-md-4">
+            <input type="text" name="new" class="form-control" placeholder="New Value">
+        </div>
+
+        <div class="col-md-4">
+            <button class="btn btn-primary w-100">Replace</button>
+        </div>
+
+    </form>
+
+</div>
+
+<!-- ===================== -->
+<!-- SORT + FILTER -->
+<!-- ===================== -->
+<div class="card p-3 mb-3">
+
+    <div class="row">
+
+        <!-- SORT -->
+        <div class="col-md-6">
+
+            <form method="POST" action="/sort" class="row g-2">
+
+                <div class="col-md-6">
+                    <select name="column" class="form-select">
+                        {% for col in columns %}
+                        <option value="{{ col }}">{{ col }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <select name="order" class="form-select">
+                        <option value="asc">ASC</option>
+                        <option value="desc">DESC</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <button class="btn btn-dark w-100">Sort</button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- FILTER -->
+        <div class="col-md-6">
+
+            <form method="POST" action="/filter" class="row g-2">
+
+                <div class="col-md-4">
+                    <select name="column" class="form-select">
+                        {% for col in columns %}
+                        <option value="{{ col }}">{{ col }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <select name="operator" class="form-select">
+                        <option value=">">></option>
+                        <option value="<"><</option>
+                        <option value="=">=</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <input type="text" name="value" class="form-control" placeholder="Value">
+                </div>
+
+                <div class="col-md-2">
+                    <button class="btn btn-secondary w-100">Filter</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================== -->
+<!-- TYPE CONVERSION + TEXT FORMAT -->
+<!-- ===================== -->
+<div class="card p-3 mb-3">
+
+    <div class="row">
+
+        <!-- TYPE CONVERT -->
+        <div class="col-md-6">
+
+            <form method="POST" action="/convert" class="row g-2">
+
+                <div class="col-md-6">
+                    <select name="column" class="form-select">
+                        {% for col in columns %}
+                        <option value="{{ col }}">{{ col }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <select name="dtype" class="form-select">
+                        <option value="int">INT</option>
+                        <option value="float">FLOAT</option>
+                        <option value="str">STRING</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <button class="btn btn-primary w-100">Convert</button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- TEXT FORMAT -->
+        <div class="col-md-6">
+
+            <form method="POST" action="/format" class="row g-2">
+
+                <div class="col-md-6">
+                    <select name="column" class="form-select">
+                        {% for col in columns %}
+                        <option value="{{ col }}">{{ col }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <select name="action" class="form-select">
+                        <option value="strip">Trim</option>
+                        <option value="upper">UPPERCASE</option>
+                        <option value="lower">lowercase</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <button class="btn btn-info w-100">Go</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================== -->
+<!-- DATA TABLE (phpMyAdmin STYLE) -->
+<!-- ===================== -->
+
+<form method="POST" action="/delete_rows">
+
+<div class="table-responsive">
+<table id="dataTable" class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>Select</th>
+
+            {% for col in columns %}
+            <th>
+                {{ col }}
+
+                <!-- COLUMN DELETE CHECKBOX -->
+                <br>
+                <input type="checkbox" name="columns" value="{{ col }}">
+            </th>
+            {% endfor %}
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for row in rows %}
+        <tr>
+
+            <td>
+                <input type="checkbox" name="rows" value="{{ loop.index0 }}">
+            </td>
+
+            {% for col in columns %}
+            <td>{{ row[col] }}</td>
+            {% endfor %}
+
+        </tr>
+        {% endfor %}
+
+    </tbody>
+
+</table>
+</div>
+
+<br>
+
+<!-- DELETE BUTTONS -->
+<div class="mb-3">
+
+    <button formaction="/delete_rows" class="btn btn-danger">Delete Selected Rows</button>
+
+    <button formaction="/delete_columns" class="btn btn-warning">Delete Selected Columns</button>
+
+</div>
+
+</form>
+
+{% endblock %}
